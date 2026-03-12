@@ -1,0 +1,19 @@
+graph = {
+ 'A':['B','C'],
+ 'B':['D','E'],
+ 'C':['F'],
+ 'D':[],
+ 'E':[],
+ 'F':[]
+}
+
+visited = set()
+
+def dfs(v):
+    visited.add(v)
+    print(v)
+    for n in graph[v]:
+        if n not in visited:
+            dfs(n)
+
+dfs('A')
